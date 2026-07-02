@@ -1,0 +1,81 @@
+# =============================================================================
+# Face Recognition System — Configuration Settings
+# =============================================================================
+
+# --- Backend Selection ---
+# Options: "auto" (tries dlib first, then ONNX), "dlib", "onnx"
+backend: "auto"
+
+# --- Camera Settings ---
+camera:
+  device_index: 0
+  frame_width: 640
+  frame_height: 480
+  target_fps: 30
+  max_reconnect_attempts: 5
+  reconnect_delay_base: 1.0
+
+# --- Database & Paths ---
+database:
+  db_path: "data/database/faces.db"
+  image_dir: "data/face_images"
+
+# --- Face Detection & Recognition ---
+face_recognition:
+  # Distance threshold for face matching (Euclidean distance)
+  # Lower = stricter, higher = looser. For dlib, 0.5-0.6 is typical.
+  recognition_threshold: 0.55
+  
+  # Stricter threshold to prevent registering a person who already exists
+  duplicate_threshold: 0.45
+  
+  # Minimum size of face bounding box (width in pixels) to process
+  min_face_size: 40
+  
+  # Number of frames to skip face detection (run tracker on skipped frames)
+  detect_every_n_frames: 3
+  
+  # Scale factor for face detection (0.5 = downscale by half for speed)
+  detection_scale: 0.5
+
+# --- Face Tracking ---
+face_tracking:
+  # Intersection over Union (IoU) threshold to match tracked faces
+  iou_threshold: 0.3
+  # Max frames to keep tracking a face after it is lost/leaves frame
+  max_lost_frames: 10
+  # Min frames a face must be visible to be considered stable
+  min_stable_frames: 5
+
+# --- Liveness Detection ---
+liveness:
+  enabled: true
+  # Eye Aspect Ratio threshold (values below this indicate blink/closed eyes)
+  ear_threshold: 0.2
+  # Min movement variance required over 10 frames to prove face is not a static photo
+  motion_variance_threshold: 0.005
+
+# --- Voice & Speech ---
+voice:
+  # Announcement cooldown per person/visitor in seconds
+  cooldown_seconds: 30.0
+  
+  # Speech to Text
+  stt_enabled: true
+  vosk_model_path: "data/vosk_model"
+  # Default Vosk model download URL (small English model)
+  vosk_model_url: "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
+  
+  # Text to Speech
+  tts_rate: 150 # Words per minute
+  tts_volume: 1.0
+  # TTS voice index (0/1/etc., platform-dependent)
+  tts_voice_index: 0
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  log_dir: "data/logs"
+  log_file: "app.log"
+  max_bytes: 10485760 # 10MB
+  backup_count: 5
